@@ -459,7 +459,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
       <p class="lbt"><a id="plive" href="#" target="_blank" rel="noopener">Шилдэг 10-ыг яг одоогийн байдлаар харах</a></p>
       <p class="lbt" id="lbt"></p>
       <p class="lbn" id="lbn"></p>
-      <p class="lbt" id="pver">Хувилбар 12.13-4</p>
+      <p class="lbt" id="pver">Хувилбар 12.13-5</p>
     </div>
   </section>
 
@@ -547,7 +547,7 @@ tick();const timer=setInterval(tick,1000);
 // --- contest ---
 {
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-let best={g1:0,g2:0,g3:0};try{Object.assign(best,JSON.parse(LS('hhaag-c-best')||'{}'))}catch(e){}
+let best={g1:0,g2:0,g3:0};try{Object.assign(best,JSON.parse(LS('hhaag-c2-best')||'{}'))}catch(e){}
 const NAMES=/*NAMES*/["Нинж", "Пагамдулам", "Мягмарсүрэн", "Ананд", "Хулангоо", "Номун-Ундрал", "Санжаа", "Иш", "Мөнхцэцэг"]/*/NAMES*/;
 let pname=LS('hhaag-c-name')||'',ppw=LS('hhaag-c-pw')||'';$('ppw').value=ppw;
 const fillNames=L=>{const sel=$('pname'),cur=pname;sel.innerHTML='<option value="">'+(L.length?'Нэрээ сонгоно уу':'Нэрсийн жагсаалт удахгүй орно')+'</option>'+L.map(n=>{const o=String(n).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return'<option value="'+o+'">'+o+'</option>'}).join('');
@@ -578,7 +578,7 @@ if(!(best.g1||best.g2||best.g3)){e.preventDefault();note('Эхлээд тогл�
 sent={...best};render();note('Шинэ цонхонд таны оноо хадгалагдаж, Шилдэг 10 харагдана.')};
 for(const a of sAs())a.addEventListener('click',onSend);
 const sentOnce=()=>best.g1||best.g2||best.g3;
-const record=(g,s)=>{if(live&&!auto)document.querySelectorAll('.gs').forEach(a=>a.hidden=false);if(auto)setTimeout(autoSend,0);if(s>best[g]){best[g]=s;LS('hhaag-c-best',JSON.stringify(best));({g1:$('rb'),g2:$('kb'),g3:$('sb')})[g].textContent=s;upd();if(!auto)note('Шинэ дээд оноо! «Оноо хадгалах» товчийг дарж жагсаалтад оруулаарай.');return true}return false};
+const record=(g,s)=>{if(live&&!auto)document.querySelectorAll('.gs').forEach(a=>a.hidden=false);if(auto)setTimeout(autoSend,0);if(s>best[g]){best[g]=s;LS('hhaag-c2-best',JSON.stringify(best));({g1:$('rb'),g2:$('kb'),g3:$('sb')})[g].textContent=s;upd();if(!auto)note('Шинэ дээд оноо! «Оноо хадгалах» товчийг дарж жагсаалтад оруулаарай.');return true}return false};
 const nameMsg=()=>pname?'':' Нэрээ сонгож хадгалбал оноо тань жагсаалтад орно.';
 $('psave').addEventListener('click',()=>{const v=$('pname').value,w=$('ppw').value.trim();if(!v){note('Жагсаалтаас нэрээ сонгоно уу.',1);return}if(!w){note('Нууц үгээ оруулна уу.',1);$('ppw').focus();return}
 if(window.claude){pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();note('Хадгалагдлаа. Тоглоод «Оноо хадгалах» дарахад нууц үг тань шалгагдана.');return}
