@@ -459,6 +459,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
       <p class="lbt"><a id="plive" href="#" target="_blank" rel="noopener">Шилдэг 10-ыг яг одоогийн байдлаар харах</a></p>
       <p class="lbt" id="lbt"></p>
       <p class="lbn" id="lbn"></p>
+      <p class="lbt" id="pver">Хувилбар 12.13-4</p>
     </div>
   </section>
 
@@ -580,17 +581,17 @@ const sentOnce=()=>best.g1||best.g2||best.g3;
 const record=(g,s)=>{if(live&&!auto)document.querySelectorAll('.gs').forEach(a=>a.hidden=false);if(auto)setTimeout(autoSend,0);if(s>best[g]){best[g]=s;LS('hhaag-c-best',JSON.stringify(best));({g1:$('rb'),g2:$('kb'),g3:$('sb')})[g].textContent=s;upd();if(!auto)note('Шинэ дээд оноо! «Оноо хадгалах» товчийг дарж жагсаалтад оруулаарай.');return true}return false};
 const nameMsg=()=>pname?'':' Нэрээ сонгож хадгалбал оноо тань жагсаалтад орно.';
 $('psave').addEventListener('click',()=>{const v=$('pname').value,w=$('ppw').value.trim();if(!v){note('Жагсаалтаас нэрээ сонгоно уу.',1);return}if(!w){note('Нууц үгээ оруулна уу.',1);$('ppw').focus();return}
-if(!auto){pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();note('Хадгалагдлаа. Тоглоод «Оноо хадгалах» дарахад нууц үг тань шалгагдана.');return}
+if(window.claude){pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();note('Хадгалагдлаа. Тоглоод «Оноо хадгалах» дарахад нууц үг тань шалгагдана.');return}
 $('psave').disabled=true;note('Шалгаж байна…');const u=SCRIPT_URL+'?format=json&pw='+encodeURIComponent(w)+'&n='+encodeURIComponent(v)+'&id='+encodeURIComponent(uid)+'&g1='+best.g1+'&g2='+best.g2+'&g3='+best.g3;
 fetch(u,{cache:'no-store'}).then(r=>r.json()).then(j=>{$('psave').disabled=false;if(j.ok===false){pname='';ppw='';LS('hhaag-c-pw','');$('ppw').value='';upd();note(j.msg||'Нэр эсвэл нууц үг буруу байна.',1);return}
-pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();loadJ(j);$('lbt').textContent='Жагсаалт шууд шинэчлэгдэнэ.';note('Нууц үг зөв. Тоглоом дуусахад оноо тань автоматаар хадгалагдана.')}).catch(()=>{$('psave').disabled=false;note('Холбогдож чадсангүй. Дахин оролдоно уу.',1)})});
+pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();loadJ(j);$('lbt').textContent='Жагсаалт шууд шинэчлэгдэнэ.';note('Нууц үг зөв. Тоглоом дуусахад оноо тань автоматаар хадгалагдана.')}).catch(()=>{$('psave').disabled=false;note('Онооны скрипттэй холбогдож чадсангүй. Apps Script-ийн шинэ хувилбар deploy хийгдээгүй байж магадгүй.',1)})});
 upd();
 let auto=false;
 const loadJ=j=>{if(!NAMES.length&&Array.isArray(j.names)&&j.names.length&&j.names.join('|')!==names.join('|')){names=j.names.map(String);fillNames(names);lockName()}rows=Array.isArray(j.rows)?j.rows:[];topAt=typeof j.at==='string'?j.at:'';render()};
 const loadStatic=()=>fetch('top10.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(loadJ).catch(()=>{$('lbl').innerHTML='<li class="emp">Жагсаалт ачаалагдсангүй.</li>'});
 const loadLive=()=>fetch(SCRIPT_URL+'?format=json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!Array.isArray(j.rows))throw 0;topAt='';loadJ(j);$('lbt').textContent='Жагсаалт шууд шинэчлэгдэнэ.';return true});
 const autoSend=()=>{if(!auto||!pname||!ppw||!(best.g1||best.g2||best.g3))return;fetch(sendUrl()+'&format=json',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.ok===false){note(j.msg||'Оноо хадгалагдсангүй.',1);return}sent={...best};loadJ(j);$('lbt').textContent='Жагсаалт шууд шинэчлэгдэнэ.';note('Таны оноо автоматаар хадгалагдлаа.')}).catch(()=>{auto=false;document.querySelectorAll('.gs').forEach(a=>a.hidden=false);upd();note('Оноо хадгалагдсангүй. «Оноо хадгалах» товчийг дарна уу.')})};
-if(live&&!window.claude)loadLive().then(()=>{auto=true;$('psend').hidden=true;$('plive').hidden=true;setInterval(()=>{if(!document.hidden)loadLive().catch(()=>{})},60000);if(sentOnce())autoSend()}).catch(loadStatic);else loadStatic();
+if(live&&!window.claude)loadLive().then(()=>{auto=true;$('pver').textContent+=' · шууд холболт ✓';$('psend').hidden=true;$('plive').hidden=true;setInterval(()=>{if(!document.hidden)loadLive().catch(()=>{})},60000);if(sentOnce())autoSend()}).catch(()=>{$('pver').textContent+=' · скрипт хариу өгөхгүй байна';loadStatic()});else loadStatic();
 
 const ctabs=[...document.querySelectorAll('#ctabs button')];
 ctabs.forEach(b=>b.addEventListener('click',()=>{ctabs.forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.p).hidden=x!==b});if(b.dataset.p==='cp2')kfit();if(b.dataset.p==='cp1')rfit();}));
