@@ -82,7 +82,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
 .note{max-width:620px;margin:14px auto 0;color:#a9b8de;font-size:13px;text-align:center}
 .game{position:relative;padding:8px clamp(14px,4vw,32px) 26px;text-align:center}
 .game h2{font:800 clamp(22px,5vw,28px)/1.2 "Playfair Display",Georgia,serif;margin:10px 0 6px;color:var(--gold2)}
-.gi{margin:0 auto 14px;max-width:460px;color:var(--mut);font-size:15px}
+.gi{margin:0 auto 14px;max-width:460px;color:var(--mut);font-size:15px}.gbig{margin:6px auto 18px;max-width:520px;font:800 clamp(20px,5.2vw,27px)/1.35 "Playfair Display",Georgia,serif;text-align:center;background:linear-gradient(180deg,#fff4c8,#f8dc8c 45%,#d9a93e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 14px rgba(248,220,140,.25)}
 .gw{position:relative;border-radius:14px;overflow:hidden;padding:2px;background:linear-gradient(135deg,#b07a1e,#f8dc8c,#b07a1e)}
 #gc{display:block;width:100%;height:min(340px,56vh);border-radius:12px;background:radial-gradient(80% 60% at 50% 0%,#1d47a8,#0a1d57 70%,#071440);touch-action:manipulation;cursor:pointer}
 .hud{position:absolute;left:2px;right:2px;top:2px;display:flex;justify-content:space-between;gap:8px;padding:10px 14px;font-size:13px;color:var(--mut);pointer-events:none}
@@ -435,7 +435,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
 
   <section class="game" id="contest">
     <h2>Шагналт тэмцээн</h2>
-    <p class="gi">Жагсаалтаас нэрээ сонгоод тоглоод, тоглоом бүрийн дараа «Оноо хадгалах» товчийг дарна. Гурван тоглоомын нийт оноогоор шилдэг тоглогчийг шагнана.</p>
+    <p class="gbig">Гурван тоглоомын нийт оноогоор шилдэг тоглогчийг шинэ жилийн үдэш шагнана.</p>
     <div class="pn"><span class="fld"><label for="pname">Нэр</label><select id="pname"><option value="">Нэрээ сонгоно уу</option></select></span><span class="fld fpw"><label for="ppw">Нууц үг</label><input id="ppw" type="password" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="••••"></span><button type="button" id="psave" class="sm">Хадгалах</button></div>
     <p id="pinl" class="pinl" role="status"></p>
     <div class="psend"><span>Таны нийт оноо: <b id="ptot">0</b></span><a id="psend" class="go" href="#" target="_blank" rel="noopener">Оноо хадгалах</a></div>
@@ -477,7 +477,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
       <p class="lbt"><a id="plive" href="#" target="_blank" rel="noopener">Шилдэг 10-ыг яг одоогийн байдлаар харах</a></p>
       <p class="lbt" id="lbt"></p>
       <p class="lbn" id="lbn"></p>
-      <p class="lbt" id="pver">Хувилбар 12.14-3</p>
+      <p class="lbt" id="pver">Хувилбар 12.14-4</p>
     </div>
   </section>
 
@@ -621,7 +621,7 @@ const LN=['Левел 1','Левел 2','Левел 3','Левел 4'];
 const lvl=(id)=>{const o={l:0};o.lock=()=>{};o.set=v=>{if(v!==o.l){o.l=v;$(id).textContent=LN[v];o.flash=1.4}};o.reset=()=>{o.l=0;$(id).textContent=LN[0]};return o};
 
 // 1. Морин харайлт
-const RL=[{sp:260,max:300},{sp:380,max:420},{sp:520,max:580},{sp:640,max:710}];
+const RL=[{sp:260,max:300},{sp:380,max:420},{sp:520,max:580},{sp:736,max:817}];
 const rLv=lvl('rl');
 const R=setup($('rc'));const rfit=()=>{R.fit();if(!R.W)return;const s=Math.min(1,R.W/640);if(s<1){R.W/=s;R.H/=s;R.g.scale(s,s)}};const rro=new ResizeObserver(()=>{rfit();if(!rRun)rDraw(0)});rro.observe($('rc'));
 let rBuf=0,rCoy=0,rRun=false,rLast=0,rY=0,rV=0,rSp=0,rDist=0,rObs=[],rNext=0,rT=0,rFlakes=[],rGifts=0,rPts=0,rLives=3,rInv=0,rPop=[],rSpawned=0;
@@ -697,7 +697,7 @@ if(!(rInv>0&&Math.floor(rT*10)%2))horse(g,64,GY()+rY,rT,rY<-1);
 for(const p of rPop){g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.font='700 18px Inter,sans-serif';g.textAlign='center';g.fillText(p.t,p.x,p.y);g.globalAlpha=1}
 if(rLv.flash>0){rLv.flash-=dt;g.globalAlpha=Math.min(1,rLv.flash);g.fillStyle='#f8dc8c';g.font='800 26px Playfair Display,Georgia,serif';g.textAlign='center';g.fillText(LN[rLv.l]+'! Хурд нэмэгдлээ',W/2,H*.42);g.globalAlpha=1}};
 const rSpawn=()=>{const LV=RL[rLv.l],air=2*(-JV())/GR()*rSp;
-const wantGift=rSpawned%3!==2||Math.random()<(rLv.l<2?.44:rLv.l<3?.5:.25);let o;
+const wantGift=rSpawned%3!==2||Math.random()<(rLv.l<2?.44:rLv.l<3?.5:.025);let o;
 if(wantGift){const high=Math.random()<.55;const s=28;o={k:'g',x:R.W+10,w:s,h:s,y:high?GY()-Math.min(110,(-JV())**2/(2*GR())*.75):GY()-s/2-4,c:Math.floor(Math.random()*5)};rNext=s+rSp*(.35+Math.random()*.25)}
 else{const big=rLv.l>=2&&Math.random()<(rLv.l===3?.55:.35);o={k:'d',x:R.W+10,w:(big?62:40)+Math.random()*20,h:big?20:14+Math.random()*6};rNext=o.w+air*1.15+90+rSp*.15+rSp*Math.random()*.6}
 rObs.push(o);rSpawned++};
