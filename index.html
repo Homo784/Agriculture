@@ -477,7 +477,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
       <p class="lbt"><a id="plive" href="#" target="_blank" rel="noopener">Шилдэг 10-ыг яг одоогийн байдлаар харах</a></p>
       <p class="lbt" id="lbt"></p>
       <p class="lbn" id="lbn"></p>
-      <p class="lbt" id="pver">Хувилбар 12.14-7</p>
+      <p class="lbt" id="pver">Хувилбар 12.14-8</p>
     </div>
   </section>
 
@@ -566,7 +566,9 @@ tick();const timer=setInterval(tick,1000);
 // --- contest ---
 {
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-let best={g1:0,g2:0,g3:0};try{Object.assign(best,JSON.parse(LS('hhaag-c3-best')||'{}'))}catch(e){}
+let best={g1:0,g2:0,g3:0},bestN='';try{const o=JSON.parse(LS('hhaag-c4-best')||'{}');bestN=o.n||'';best={g1:+o.g1||0,g2:+o.g2||0,g3:+o.g3||0}}catch(e){}
+const saveBest=()=>LS('hhaag-c4-best',JSON.stringify({...best,n:bestN}));
+const ownBest=v=>{if(bestN&&bestN!==v){best={g1:0,g2:0,g3:0};sent=false;const h={g1:$('rb'),g2:$('kb'),g3:$('sb')};for(const k in h)if(h[k])h[k].textContent=0}bestN=v;saveBest()};
 const NAMES=/*NAMES*/["О.Адъяаренчин", "Л.Адъяасүрэн", "Н.Алтанцэцэг", "С.Амаржаргал", "Ц.Ариунаа", "Э. Бадамханд", "Г.Бадьмэд", "Д.Батсуурь", "Г.Батцэцэг", "С.Бат-Эрдэнэ", "Ч.Баярсайхан", "Балдарь Баярхүү", "Э.Буянтотох", "Төмөрбаатар Бямбасүрэн", "Ч.Ганхуяг", "Г.Даваасүрэн", "Т.Долгормаа", "Мөнхбаатар Долгорсүрэн", "Г.Дэлгэрмаа", "Э.Есөн-Эрдэнэ", "А.Жаргал", "Ж.Жаргалмаа", "Өлзийбат Золбаяр", "Б.Иш", "Э.Лувсанжамц-оюундалай", "Д.Лхагважав", "П.Марган", "Дашнямын Мөнхбат", "Шунхлай Мөнхсайхан", "Сундуй Мөнхсоёл", "Төгс-Очир Мөнхтөрсайхан", "Д.Мөнхтуяа", "Г.Мөнх-Эрдэнэ", "Лханаажав Мягмар", "Д.Мягмардорж", "А.Мягмарням", "Д.Нансалмаа", "Г.Наранбаатар", "А.Наранзул", "А.Нэргүй", "Жамяъндавга Нямдаваа", "Н.Очирсүх", "Д.Оюунцэцэг", "Б.Оюун-Эрдэнэ", "Б.Пагам", "Ц.Пүрэвдулам", "Л.Ринчинмаа", "Сугарын Самдан", "Болдбаатар Сараа", "М.Саранчимэг", "Г.Солонго", "Лундаажанцан Сумъяабазар", "В.Сэрсэннамжил", "Н. Түвшин", "У.Түмэнцэцэг", "Л.Уранчимэг", "Б. Учралт", "Энхбаатар Үүрцайх", "Юндэнбат Цоодолмаа", "Амарцогтын Цэвээндулам", "Даваасүрэн Цэдэвсүрэн", "Б.Цэнгэл", "А.Цэрэндорж", "Ганхуяг Цэрэнтогтох", "Ч.Чинзориг", "Содном Чулуунцэцэг", "Б.Шинэбаатар", "Ж.Энхтуяа", "Г.Энхцэцэг", "Ганболд Энх-Оюун", "Цогтоо Эрдэнэжаргал", "Э.Эрдэнэчимэг"]/*/NAMES*/;
 let pname=LS('hhaag-c-name')||'',ppw=LS('hhaag-c-pw')||'';$('ppw').value=ppw;
 const fillNames=L=>{const sel=$('pname'),cur=pname;sel.innerHTML='<option value="">'+(L.length?'Нэрээ сонгоно уу':'Нэрсийн жагсаалт удахгүй орно')+'</option>'+L.map(n=>{const o=String(n).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return'<option value="'+o+'">'+o+'</option>'}).join('');
@@ -597,10 +599,10 @@ if(!(best.g1||best.g2||best.g3)){e.preventDefault();note('Эхлээд тогл�
 sent={...best};render();note('Шинэ цонхонд таны оноо хадгалагдаж, Шилдэг 10 харагдана.')};
 for(const a of sAs())a.addEventListener('click',onSend);
 const sentOnce=()=>best.g1||best.g2||best.g3;
-const record=(g,s)=>{if(live&&!auto)document.querySelectorAll('.gs').forEach(a=>a.hidden=false);if(auto)setTimeout(autoSend,0);if(s>best[g]){best[g]=s;LS('hhaag-c3-best',JSON.stringify(best));({g1:$('rb'),g2:$('kb'),g3:$('sb')})[g].textContent=s;upd();if(!auto)note('Шинэ дээд оноо! «Оноо хадгалах» товчийг дарж жагсаалтад оруулаарай.');return true}return false};
+const record=(g,s)=>{if(live&&!auto)document.querySelectorAll('.gs').forEach(a=>a.hidden=false);if(auto)setTimeout(autoSend,0);if(s>best[g]){best[g]=s;if(pname&&!bestN)bestN=pname;saveBest();({g1:$('rb'),g2:$('kb'),g3:$('sb')})[g].textContent=s;upd();if(!auto)note('Шинэ дээд оноо! «Оноо хадгалах» товчийг дарж жагсаалтад оруулаарай.');return true}return false};
 const nameMsg=()=>pname?'':' Нэрээ сонгож хадгалбал оноо тань жагсаалтад орно.';
 $('psave').addEventListener('click',()=>{const v=$('pname').value,w=$('ppw').value.trim();if(!v){note('Жагсаалтаас нэрээ сонгоно уу.',1);return}if(!w){note('Нууц үгээ оруулна уу.',1);$('ppw').focus();return}
-if(window.claude){pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();note('Хадгалагдлаа. Тоглоод «Оноо хадгалах» дарахад нууц үг тань шалгагдана.');return}
+ownBest(v);if(window.claude){pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();note('Хадгалагдлаа. Тоглоод «Оноо хадгалах» дарахад нууц үг тань шалгагдана.');return}
 $('psave').disabled=true;note('Шалгаж байна…');const u=SCRIPT_URL+'?format=json&pw='+encodeURIComponent(w)+'&n='+encodeURIComponent(v)+'&id='+encodeURIComponent(uid)+'&g1='+best.g1+'&g2='+best.g2+'&g3='+best.g3;
 fetch(u,{cache:'no-store'}).then(r=>r.json()).then(j=>{$('psave').disabled=false;if(j.ok===false){pname='';ppw='';LS('hhaag-c-pw','');$('ppw').value='';upd();note(j.msg||'Нэр эсвэл нууц үг буруу байна.',1);return}
 pname=v;ppw=w;LS('hhaag-c-name',v);LS('hhaag-c-pw',w);upd();loadJ(j);$('lbt').textContent='Жагсаалт шууд шинэчлэгдэнэ.';note('Нууц үг зөв. Тоглоом дуусахад оноо тань автоматаар хадгалагдана.')}).catch(()=>{$('psave').disabled=false;note('Онооны скрипттэй холбогдож чадсангүй. Apps Script-ийн шинэ хувилбар deploy хийгдээгүй байж магадгүй.',1)})});
