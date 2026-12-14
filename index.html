@@ -477,7 +477,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
       <p class="lbt"><a id="plive" href="#" target="_blank" rel="noopener">Шилдэг 10-ыг яг одоогийн байдлаар харах</a></p>
       <p class="lbt" id="lbt"></p>
       <p class="lbn" id="lbn"></p>
-      <p class="lbt" id="pver">Хувилбар 12.14-1</p>
+      <p class="lbt" id="pver">Хувилбар 12.14-2</p>
     </div>
   </section>
 
@@ -567,7 +567,7 @@ tick();const timer=setInterval(tick,1000);
 {
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let best={g1:0,g2:0,g3:0};try{Object.assign(best,JSON.parse(LS('hhaag-c3-best')||'{}'))}catch(e){}
-const NAMES=/*NAMES*/["Нинж", "Пагамдулам", "Мягмарсүрэн", "Ананд", "Хулангоо", "Номун-Ундрал", "Санжаа", "Иш", "Мөнхцэцэг"]/*/NAMES*/;
+const NAMES=/*NAMES*/["О.Адъяаренчин", "Н.Алтанцэцэг", "С.Амаржаргал", "Ц.Ариунаа", "Э. Бадамханд", "Г.Бадьмэд", "Д.Батсуурь", "Г.Батцэцэг", "С.Бат-Эрдэнэ", "Ч.Баярсайхан", "Б.Баярхүү", "Э.Буянтотох", "Т. Бямбасүрэн", "Ч.Ганхуяг", "Г.Даваасүрэн", "Т.Долгормаа", "М.Долгорсүрэн", "Г.Дэлгэрмаа", "Э.Есөн-Эрдэнэ", "А.Жаргал", "Ж.Жаргалмаа", "Ө.Золбаяр", "Б.Иш", "Э.Лувсанжамц-оюундалай", "Д.Лхагважав", "П.Марган", "Д.Мөнхбат", "Ш.Мөнхсайхан", "С.Мөнхсоёл", "Т.Мөнхтөрсайхан", "Д.Мөнхтуяа", "Г.Мөнх-Эрдэнэ", "Л.Мягмар", "Д.Мягмардорж", "А.Мягмарням", "Д.Нансалмаа", "Г.Наранбаатар", "А.Наранзул", "М.Нинж", "А.Нэргүй", "Ж.Нямдаваа", "Н.Очирсүх", "Д.Оюунцэцэг", "Б.Оюун-Эрдэнэ", "Б.Пагам", "Ц.Пүрэвдулам", "Л.Ринчинмаа", "С.Самдан", "Б.Сараа", "М.Саранчимэг", "Г.Солонго", "Л.Сумъяабазар", "В.Сэрсэннамжил", "Н. Түвшин", "У.Түмэнцэцэг", "Л.Уранчимэг", "Б. Учралт", "Э.Үүрцайх", "Ю. Цоодолмаа", "А.Цэвээндулам", "Д.Цэдэвсүрэн", "Б.Цэнгэл", "А.Цэрэндорж", "Г. Цэрэнтогтох", "Г.Цэрэнтогтох", "Ч.Чинзориг", "С.Чулуунцэцэг", "Б.Шинэбаатар", "Ж.Энхтуяа", "Г.Энхцэцэг", "Г.Энх-Оюун", "Ц.Эрдэнэжаргал", "Э.Эрдэнэчимэг"]/*/NAMES*/;
 let pname=LS('hhaag-c-name')||'',ppw=LS('hhaag-c-pw')||'';$('ppw').value=ppw;
 const fillNames=L=>{const sel=$('pname'),cur=pname;sel.innerHTML='<option value="">'+(L.length?'Нэрээ сонгоно уу':'Нэрсийн жагсаалт удахгүй орно')+'</option>'+L.map(n=>{const o=String(n).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return'<option value="'+o+'">'+o+'</option>'}).join('');
 if(cur&&L.includes(cur))sel.value=cur;else if(cur&&L.length){pname='';LS('hhaag-c-name','')}};
@@ -617,11 +617,11 @@ ctabs.forEach(b=>b.addEventListener('click',()=>{ctabs.forEach(x=>{x.setAttribut
 
 const setup=(cv)=>{const g=cv.getContext('2d');const o={g,W:0,H:0};o.fit=()=>{const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();if(!r.width)return;o.W=r.width;o.H=r.height;cv.width=o.W*d;cv.height=o.H*d;g.setTransform(d,0,0,d,0,0)};return o};
 
-const LN=['Левел 1','Левел 2','Левел 3'];
+const LN=['Левел 1','Левел 2','Левел 3','Левел 4'];
 const lvl=(id)=>{const o={l:0};o.lock=()=>{};o.set=v=>{if(v!==o.l){o.l=v;$(id).textContent=LN[v];o.flash=1.4}};o.reset=()=>{o.l=0;$(id).textContent=LN[0]};return o};
 
 // 1. Морин харайлт
-const RL=[{sp:260,max:300},{sp:380,max:420},{sp:520,max:580}];
+const RL=[{sp:260,max:300},{sp:380,max:420},{sp:520,max:580},{sp:640,max:710}];
 const rLv=lvl('rl');
 const R=setup($('rc'));const rfit=()=>{R.fit();if(!R.W)return;const s=Math.min(1,R.W/640);if(s<1){R.W/=s;R.H/=s;R.g.scale(s,s)}};const rro=new ResizeObserver(()=>{rfit();if(!rRun)rDraw(0)});rro.observe($('rc'));
 let rBuf=0,rCoy=0,rRun=false,rLast=0,rY=0,rV=0,rSp=0,rDist=0,rObs=[],rNext=0,rT=0,rFlakes=[],rGifts=0,rPts=0,rLives=3,rInv=0,rPop=[],rSpawned=0;
@@ -697,9 +697,9 @@ if(!(rInv>0&&Math.floor(rT*10)%2))horse(g,64,GY()+rY,rT,rY<-1);
 for(const p of rPop){g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.font='700 18px Inter,sans-serif';g.textAlign='center';g.fillText(p.t,p.x,p.y);g.globalAlpha=1}
 if(rLv.flash>0){rLv.flash-=dt;g.globalAlpha=Math.min(1,rLv.flash);g.fillStyle='#f8dc8c';g.font='800 26px Playfair Display,Georgia,serif';g.textAlign='center';g.fillText(LN[rLv.l]+'! Хурд нэмэгдлээ',W/2,H*.42);g.globalAlpha=1}};
 const rSpawn=()=>{const LV=RL[rLv.l],air=2*(-JV())/GR()*rSp;
-const wantGift=rSpawned%3!==2||Math.random()<(rLv.l<2?.44:.5);let o;
+const wantGift=rSpawned%3!==2||Math.random()<(rLv.l<2?.44:rLv.l<3?.5:.25);let o;
 if(wantGift){const high=Math.random()<.55;const s=28;o={k:'g',x:R.W+10,w:s,h:s,y:high?GY()-Math.min(110,(-JV())**2/(2*GR())*.75):GY()-s/2-4,c:Math.floor(Math.random()*5)};rNext=s+rSp*(.35+Math.random()*.25)}
-else{const big=rLv.l===2&&Math.random()<.35;o={k:'d',x:R.W+10,w:(big?62:40)+Math.random()*20,h:big?20:14+Math.random()*6};rNext=o.w+air*1.15+90+rSp*.15+rSp*Math.random()*.6}
+else{const big=rLv.l>=2&&Math.random()<(rLv.l===3?.55:.35);o={k:'d',x:R.W+10,w:(big?62:40)+Math.random()*20,h:big?20:14+Math.random()*6};rNext=o.w+air*1.15+90+rSp*.15+rSp*Math.random()*.6}
 rObs.push(o);rSpawned++};
 const rgw=$('rgw'),touch=matchMedia('(pointer:coarse)').matches;let rPortOk=false;
 const rPort=()=>rgw.classList.contains('full')&&!rPortOk&&innerHeight>innerWidth;
@@ -713,7 +713,7 @@ $('rrotok').addEventListener('click',e=>{e.stopPropagation();rPortOk=true;rCheck
 addEventListener('resize',()=>{if(rgw.classList.contains('full'))rCheck()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&rgw.classList.contains('full'))rExit()});
 const rFrame=(ts)=>{if(!rRun)return;if(!$('rrot').hidden){rLast=ts;requestAnimationFrame(rFrame);return}if(!rLast)rLast=ts;const dt=Math.max(0,Math.min((ts-rLast)/1000,.034));rLast=ts;rT+=dt;
-rLv.set(rGifts<20?0:rGifts<40?1:2);const LV=RL[rLv.l];rSp=Math.min(Math.max(rSp,LV.sp)+6*dt,LV.max);rDist+=rSp*dt;
+rLv.set(rGifts<20?0:rGifts<40?1:rGifts<70?2:3);const LV=RL[rLv.l];rSp=Math.min(Math.max(rSp,LV.sp)+6*dt,LV.max);rDist+=rSp*dt;
 const wasAir=rY<-0.5;rV+=GR()*dt;rY+=rV*dt;if(rY>=0){rY=0;rV=0;if(wasAir&&rBuf>0){rV=JV();rY=-1;rBuf=0}}rBuf=Math.max(0,rBuf-dt);rCoy=rY>=0?.08:Math.max(0,rCoy-dt);rInv=Math.max(0,rInv-dt);
 rNext-=rSp*dt;if(rNext<=0)rSpawn();
 for(const o of rObs)o.x-=rSp*dt;rObs=rObs.filter(o=>o.x+o.w>-10&&!o.gone);
