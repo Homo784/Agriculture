@@ -477,7 +477,7 @@ ol li:last-child{border-bottom:1px solid #e3e8f3}
       <p class="lbt"><a id="plive" href="#" target="_blank" rel="noopener">Шилдэг 10-ыг яг одоогийн байдлаар харах</a></p>
       <p class="lbt" id="lbt"></p>
       <p class="lbn" id="lbn"></p>
-      <p class="lbt" id="pver">Хувилбар 12.14-8</p>
+      <p class="lbt" id="pver">Хувилбар 12.14-9</p>
     </div>
   </section>
 
@@ -623,7 +623,7 @@ const LN=['Левел 1','Левел 2','Левел 3','Левел 4'];
 const lvl=(id)=>{const o={l:0};o.lock=()=>{};o.set=v=>{if(v!==o.l){o.l=v;$(id).textContent=LN[v];o.flash=1.4}};o.reset=()=>{o.l=0;$(id).textContent=LN[0]};return o};
 
 // 1. Морин харайлт
-const RL=[{sp:260,max:300},{sp:380,max:420},{sp:520,max:580},{sp:883,max:980}];
+const RL=[{sp:260,max:300},{sp:380,max:420},{sp:520,max:580},{sp:736,max:817}];
 const rLv=lvl('rl');
 const R=setup($('rc'));const rfit=()=>{R.fit();if(!R.W)return;const s=Math.min(1,R.W/640);if(s<1){R.W/=s;R.H/=s;R.g.scale(s,s)}};const rro=new ResizeObserver(()=>{rfit();if(!rRun)rDraw(0)});rro.observe($('rc'));
 let rBuf=0,rCoy=0,rRun=false,rLast=0,rY=0,rV=0,rSp=0,rDist=0,rObs=[],rNext=0,rT=0,rFlakes=[],rGifts=0,rPts=0,rLives=3,rInv=0,rPop=[],rSpawned=0;
